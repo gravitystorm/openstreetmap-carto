@@ -625,10 +625,12 @@ Layer:
                   FROM planet_osm_line
                   WHERE way && !bbox!
                 ) _
-              WHERE barrier IN ('chain', 'city_wall', 'ditch', 'fence', 'guard_rail',
-                  'handrail', 'hedge', 'retaining_wall', 'wall', 'jersey_barrier')
-              OR historic = 'citywalls'
-              AND (waterway IS NULL OR waterway NOT IN ('river', 'canal', 'stream', 'drain', 'ditch', 'fish_pass'))
+              -- some barriers are also mapped as waterways; we don't want those
+              -- we put the citywalls in just in case
+              WHERE (barrier IN ('chain', 'city_wall', 'ditch', 'fence', 'guard_rail', 'handrail', 'hedge', 'retaining_wall', 'wall', 'jersey_barrier')
+                  OR historic = 'citywalls')
+                AND (waterway IS NULL
+                  OR waterway NOT IN ('river', 'canal', 'stream', 'drain', 'ditch', 'fish_pass'))
           ) AS features
         ) AS line_barriers
     properties:
@@ -684,7 +686,7 @@ Layer:
                 p.highway AS type,
                 carto_highway_int_surface(surface) AS int_surface,
                 l.highway AS int_tc_type,
-                CASE WHEN l.service IN ('parking_aisle', 'drive-through', 'driveway')
+                CASE WHEN l.service IN ('parking_aisle', 'drive-through', 'driveway') OR l.leisure IN ('slipway')
                   THEN 'INT-minor'
                   ELSE 'INT-normal'
                 END AS int_tc_service,
