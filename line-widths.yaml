@@ -30,6 +30,8 @@
 # the classes giving each kind of width, and line-widths.sql begins with the same tables.
 
 progressions:
+  service_width:           {14: 2, 16: 3.5, 17: 7, 18: 8.5, 19: 11, 20: 12}
+
   major_casing:            {12: 0.5, 15: 0.7, 17: 1}  # z14 is 0.5 because the z13 casing stayed in use
   secondary_casing:        {12: 0.3, 13: 0.35, 15: 0.7, 17: 1}
   link_casing:             {12: 0.3, 13: 0.5, 15: 0.6, 17: 0.8}  # z14 likewise
@@ -105,8 +107,16 @@ classes:
     casing_width: service_casing
     bridge_casing_width: service_bridge_casing
   highway_service:
-    line_width: {14: 2, 16: 3.5, 17: 7, 18: 8.5, 19: 11, 20: 12}
+    line_width: service_width
     casing_width: service_casing
+    bridge_casing_width: service_bridge_casing
+  highway_busway:
+    line_width: service_width
+    casing_width: service_casing
+    bridge_casing_width: service_bridge_casing
+  highway_bus_guideway:
+    line_width: service_width # for testing purpose, scaling of linewidth is applied in MSS
+    casing_width: {14: 0.8, 17: 1.1} # service_casing*1.4
     bridge_casing_width: service_bridge_casing
   highway_service_minor:  # parking aisles, drive-throughs, driveways and slipways
     line_width: {16: 2, 17: 3.5, 18: 4.75, 19: 5.5, 20: 8.5}

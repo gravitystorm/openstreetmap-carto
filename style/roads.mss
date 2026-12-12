@@ -7,6 +7,13 @@
 @pedestrian-fill: #dddde8;
 @raceway-fill: #ffc0cb;
 @road-fill: #ddd;
+
+@busway-casing: #888;  // a bit heavier to balance the fill color
+@bus_guideway-casing: #6f80b3;  // this is office color, 80% from white using Lab/Lch mixing
+@bus-fill: #b7bdd9;  // this is office color, 40% from white using Lab/Lch mixing
+
+@guideway_scaling: 0.65;  // This is temporary for ease of testing - fix final widths in linewidths.yaml and remove this factor
+
 /* Pedestrian crossing markings. Like the access markings below, these are kept
    in a narrow band of greys and picked to contrast with the fill of the road
    they are drawn on: lighter than the fill for the saturated colours of the
@@ -76,9 +83,10 @@
 @tertiary-tunnel-fill: darken(@tertiary-fill, 5%);
 @residential-tunnel-fill: darken(@residential-fill, 5%);
 @living-street-tunnel-fill: lighten(@living-street-fill, 3%);
+@bus-tunnel-fill: #dbdeec;  // this is office color, 20% from white using Lab/Lch mixing
 
-@bus-guideway-fill: #6699ff;
-@bus-guideway-tunnel-fill: lighten(desaturate(@bus-guideway-fill, 20%), 8%);
+//@bus_guideway-fill: #6699ff;
+//@bus_guideway-tunnel-fill: lighten(desaturate(@bus_guideway-fill, 20%), 8%);
 
 /* The widths of the roads and aeroways by zoom level are not variables here:
    they are defined in line-widths.yaml, from which scripts/generate_line_widths.py
@@ -110,7 +118,7 @@
 @residential-oneway-arrow-color:  darken(@residential-casing, 40%);
 @living-street-oneway-arrow-color: darken(@residential-casing, 30%);
 @pedestrian-oneway-arrow-color:   darken(@pedestrian-casing, 25%);
-@bus-guideway-oneway-arrow-color: darken(@bus-guideway-fill, 30%);
+@busway-oneway-arrow-color:       darken(@busway-casing, 30%);
 @raceway-oneway-arrow-color:      darken(@raceway-fill, 50%);
 @footway-oneway-arrow-color:      darken(@footway-fill, 35%);
 @steps-oneway-arrow-color:        darken(@steps-fill, 35%);
@@ -295,12 +303,43 @@
       [zoom >= 14][service = 'INT-normal'],
       [zoom >= 16][service = 'INT-minor'] {
         line-color: @service-casing;
-        [service = 'INT-normal'] {
-          line-width: [line_width];
+        line-width: [line_width];
+        #roads-casing {
+          line-join: round;
+          line-cap: round;
         }
-        [service = 'INT-minor'] {
-          line-width: [line_width];
+        #tunnels {
+          line-dasharray: 4,2;
         }
+        #bridges {
+          line-color: @bridge-casing;
+          line-join: round;
+        }
+      }
+    }
+
+    [feature = 'highway_busway'] {
+      [zoom >= 14] {
+        line-color: @busway-casing;
+        line-width: [line_width];
+        #roads-casing {
+          line-join: round;
+          line-cap: round;
+        }
+        #tunnels {
+          line-dasharray: 4,2;
+        }
+        #bridges {
+          line-color: @bridge-casing;
+          line-join: round;
+        }
+      }
+    }
+
+    [feature = 'highway_bus_guideway'] {
+      [zoom >= 14] {
+        line-color: @bus_guideway-casing;
+        line-width: [line_width] * @guideway_scaling; 
         #roads-casing {
           line-join: round;
           line-cap: round;
@@ -473,14 +512,6 @@
             }
           }
         }
-      }
-    }
-
-    [feature = 'highway_bus_guideway'][zoom >= 13] {
-      #bridges {
-        line-width: 6.5;
-        line-color: @bridge-casing;
-        line-join: round;
       }
     }
 
@@ -698,14 +729,6 @@
         }
       }
     }
-
-    [feature = 'highway_bus_guideway'][zoom >= 13] {
-      #bridges {
-        line-width: 5;
-        line-color: white;
-        line-join: round;
-      }
-	  }
 
     [feature = 'railway_rail'][zoom >= 13],
     [feature = 'railway_monorail'][zoom >= 14] {
@@ -1375,6 +1398,40 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       }
     }
 
+    #roads-fill[feature = 'highway_busway'],
+    #bridges[feature = 'highway_busway'],
+    #tunnels[feature = 'highway_busway'] {
+      [zoom >= 14] {
+        line-color: @bus-fill;
+        line-width: [line_width] - 2 * [casing_width];
+        line-join: round;
+        line-cap: round;
+        #tunnels {
+          line-color: @bus-tunnel-fill;
+        }
+        #bridges {
+          line-width: [line_width] - 2 * [bridge_casing_width];
+        }
+      }
+    }
+
+    #roads-fill[feature = 'highway_bus_guideway'],
+    #bridges[feature = 'highway_bus_guideway'],
+    #tunnels[feature = 'highway_bus_guideway'] {
+      [zoom >= 14] {
+        line-color: @bus-fill;
+        line-width: @guideway_scaling * [line_width] - 2 * [casing_width]; 
+        line-join: round;
+        line-cap: round;
+        #tunnels {
+          line-color: @bus-tunnel-fill;
+        }
+        #bridges {
+          line-width: @guideway_scaling * [line_width] - 2 * [bridge_casing_width];
+        }
+      }
+    }
+
     #roads-fill[feature = 'highway_service'][int_surface = 'unpaved'],
     #bridges[feature = 'highway_service'][int_surface = 'unpaved'] {
       [zoom >= 16][service = 'INT-normal'],
@@ -1683,37 +1740,6 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       }
     }
 	
-    [feature = 'highway_bus_guideway'][zoom >= 11] {
-      [zoom < 13] {
-        line-width: 0.6;
-        [zoom >= 12] { line-width: 1; }
-        #roads-fill, #bridges {
-        line-color: @bus-guideway-fill;
-        }
-        #tunnels {
-        line-color: @bus-guideway-tunnel-fill;
-        line-dasharray: 5,2;
-        }
-      }
-      [zoom >= 13] {
-        line-width: 3;
-        line-join: round;
-        #roads-fill, #bridges {
-          line-color: @bus-guideway-fill;
-        }
-        #tunnels {
-          line-color: @bus-guideway-tunnel-fill;
-        }
-        b/line-width: 1;
-        b/line-color: white;
-        b/line-dasharray: 8,12;
-        b/line-join: round;
-        [zoom >= 14] {
-          b/line-dasharray: 0,11,8,1;
-        }
-      }
-    }
-
     [feature = 'railway_rail'][zoom >= 8][zoom < 10],
     [feature = 'railway_rail'][preserved != 'yes'][zoom >= 10][zoom < 12],
     [feature = 'railway_rail'][zoom >= 12],
@@ -2416,6 +2442,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [feature = 'highway_living_street'] {
           access/line-color: @access-marking-living-street;
         }
+        [int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
         access/line-join: round;
         access/line-cap: round;
         access/line-width: 3;
@@ -2433,6 +2460,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [int_surface = 'unpaved'] {
           access/line-color: @access-marking-white-unpaved;
         }
+        [feature = 'highway_service'][int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
         [feature = 'highway_road'] {
           access/line-color: @access-marking-light;
         }
@@ -2452,6 +2480,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [int_surface = 'unpaved'] {
           access/line-color: @access-marking-white-unpaved;
         }
+        [feature = 'highway_service'][int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
         access/line-join: round;
         access/line-cap: round;
         access/line-width: 1;
@@ -2482,7 +2511,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
           }
         }
         [feature = 'highway_primary'],
-		[feature = 'highway_pedestrian'] {
+		    [feature = 'highway_pedestrian'] {
           access/line-color: @access-marking-light;
         }
         [feature = 'highway_secondary'] {
@@ -2491,6 +2520,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [feature = 'highway_living_street'] {
           access/line-color: @access-marking-living-street;
         }
+        [int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
         access/line-join: round;
         access/line-cap: round;
         access/line-width: 2;
@@ -2511,6 +2541,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [feature = 'highway_road'] {
           access/line-color: @access-marking-light;
         }
+        [int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
         access/line-join: round;
         access/line-cap: round;
         access/line-width: 2;
@@ -2523,9 +2554,10 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     }
     [feature = 'highway_service'][service = 'INT-minor'][zoom >= 17] {
       access/line-color: @access-marking;
-        [int_surface = 'unpaved'] {
-          access/line-color: @access-marking-white-unpaved;
-        }
+      [int_surface = 'unpaved'] {
+        access/line-color: @access-marking-white-unpaved;
+      }
+      [int_access_modifier = 'bus'] { access/line-color: @bus-fill; }
       access/line-join: round;
       access/line-cap: round;
       access/line-width: 1;
@@ -3180,6 +3212,8 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
 
   [highway = 'raceway'],
   [highway = 'service'],
+  [highway = 'busway'],
+  [highway = 'bus_guideway'],
   [highway = 'construction'][construction = 'raceway'],
   [highway = 'construction'][construction = 'service'][zoom >= 17] {
     [zoom >= 16] {
@@ -3192,6 +3226,10 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
       text-halo-radius: @standard-halo-radius;
       [highway = 'raceway'] { text-halo-fill: @raceway-fill; }
       [highway = 'service'] { text-halo-fill: @service-fill; }
+      [highway = 'busway'],
+      [highway = 'bus_guideway'] {
+        text-halo-fill: @bus-fill;
+      }
       text-face-name: @book-fonts;
       text-repeat-distance: @major-highway-text-repeat-distance;
     }
@@ -3319,6 +3357,7 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
     [highway = 'residential'],
     [highway = 'unclassified'],
     [highway = 'living_street'],
+    [highway = 'busway'],
     [highway = 'bus_guideway'],
     [highway = 'road'],
     [highway = 'service'],
@@ -3359,8 +3398,9 @@ tertiary is rendered from z10 and is not included in osm_planet_roads. */
         [highway = 'service'] {
           marker-fill: @residential-oneway-arrow-color;
         }
+        [highway = 'busway'],
         [highway = 'bus_guideway'] {
-          marker-fill: @bus-guideway-oneway-arrow-color;
+          marker-fill: @busway-oneway-arrow-color;
         }
         [highway = 'living_street'] {
           marker-fill: @living-street-oneway-arrow-color;

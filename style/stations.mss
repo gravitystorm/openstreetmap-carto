@@ -1,5 +1,5 @@
-@station-color: #7981b0;
-@station-text: darken(saturate(@station-color, 15%), 10%);
+@station-color: #4863A0;  // this is current office color (existing value: #7981b0)
+@station-text: #4863A0;  // this is current office color (existing value: darken(saturate(@station-color, 15%), 10%))
 
 #stations {
   [railway = 'subway_entrance'][zoom >= 18] {

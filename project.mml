@@ -481,6 +481,7 @@ Layer:
             tracktype,
             int_surface,
             int_access,
+            int_access_modifier,
             construction,
             service,
             link,
@@ -496,6 +497,7 @@ Layer:
                 tracktype,
                 carto_highway_int_surface(surface) AS int_surface,
                 carto_highway_int_access(highway, access, foot, bicycle, horse, tags->'motorcar', tags->'motor_vehicle', tags->'vehicle') AS int_access,
+                carto_access_modifier(tags) AS int_access_modifier,
                 construction,
                 CASE
                   WHEN service IN ('parking_aisle', 'drive-through', 'driveway') OR leisure IN ('slipway') THEN 'INT-minor'
@@ -534,6 +536,7 @@ Layer:
                 NULL AS tracktype,
                 NULL AS int_surface,
                 NULL AS int_access,
+                NULL AS int_access_modifier,
                 construction,
                 NULL AS service,
                 NULL AS link,
@@ -767,6 +770,7 @@ Layer:
             tracktype,
             int_surface,
             int_access,
+            int_access_modifier,
             construction,
             service,
             link,
@@ -784,6 +788,7 @@ Layer:
                 tracktype,
                 carto_highway_int_surface(surface) AS int_surface,
                 carto_highway_int_access(highway, access, foot, bicycle, horse, tags->'motorcar', tags->'motor_vehicle', tags->'vehicle') AS int_access,
+                carto_access_modifier(tags) AS int_access_modifier,
                 construction,
                 CASE
                   WHEN service IN ('parking_aisle', 'drive-through', 'driveway') OR leisure IN ('slipway') THEN 'INT-minor'
@@ -828,6 +833,7 @@ Layer:
                 NULL AS tracktype,
                 NULL AS int_surface,
                 NULL AS int_access,
+                NULL AS int_access_modifier,
                 construction,
                 NULL AS service,
                 NULL AS link,
@@ -862,6 +868,7 @@ Layer:
                 NULL AS tracktype,
                 NULL AS int_surface,
                 NULL AS int_access,
+                NULL AS int_access_modifier,
                 NULL AS construction,
                 NULL AS service,
                 'no' AS link,
@@ -1082,6 +1089,7 @@ Layer:
             tracktype,
             int_surface,
             int_access,
+            int_access_modifier,
             construction,
             service,
             link,
@@ -1099,6 +1107,7 @@ Layer:
                 tracktype,
                 carto_highway_int_surface(surface) AS int_surface,
                 carto_highway_int_access(highway, access, foot, bicycle, horse, tags->'motorcar', tags->'motor_vehicle', tags->'vehicle') AS int_access,
+                carto_access_modifier(tags) AS int_access_modifier,
                 construction,
                 CASE
                   WHEN service IN ('parking_aisle', 'drive-through', 'driveway') OR leisure IN ('slipway') THEN 'INT-minor'
@@ -1138,6 +1147,7 @@ Layer:
                 NULL AS tracktype,
                 NULL AS int_surface,
                 NULL AS int_access,
+                NULL AS int_access_modifier,
                 construction,
                 NULL AS service,
                 NULL AS link,
@@ -1160,6 +1170,7 @@ Layer:
                 NULL AS tracktype,
                 NULL AS int_surface,
                 NULL AS int_access,
+                NULL AS int_access_modifier,
                 NULL AS construction,
                 NULL AS service,
                 NULL AS link,
@@ -2330,7 +2341,7 @@ Layer:
             way
           FROM planet_osm_line
           WHERE highway IN ('motorway', 'motorway_link', 'trunk', 'trunk_link', 'primary', 'primary_link', 'secondary', 'secondary_link', 'tertiary',
-                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'pedestrian', 'raceway', 'living_street', 'construction', 'bus_guideway')
+                            'tertiary_link', 'residential', 'unclassified', 'road', 'service', 'pedestrian', 'raceway', 'living_street', 'construction', 'busway', 'bus_guideway')
             AND (name IS NOT NULL
               OR oneway IN ('yes', '-1')
               OR junction IN ('roundabout'))

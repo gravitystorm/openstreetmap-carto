@@ -2,11 +2,11 @@
 @wetland-text: darken(#4aa5fa, 25%); /* Also for mud */
 @shop-icon: #ac39ac;
 @shop-text: #939;
-@transportation-icon: #0092da;
-@transportation-text: #0066ff;
-@accommodation-icon: @transportation-icon;
-@accommodation-text: @transportation-text;
-@airtransport: #8461C4; //also ferry_terminal
+@transportation-icon: #4863A0;  // this is current office color (existing value: #0092da)
+@transportation-text: #4863A0;  // this is current office color (existing value: #0066ff)
+@accommodation-icon: #0092da;    // was @transportation-icon;
+@accommodation-text: #0066ff;    // was @transportation-text;
+@airtransport: #4863A0;  // this is current office color (existing value: #8461C4)
 @health-color: #BF0000;
 @amenity-brown: #734a08;
 @gastronomy-icon: #C77400;
@@ -14,7 +14,7 @@
 @memorials: @amenity-brown;
 @culture: @amenity-brown;
 @public-service: @amenity-brown;
-@office: #4863A0;
+@office: #8461C4;  // this is current air/ferry color (existing value: #4863A0)
 @man-made-icon: #666666;
 @advertising-grey: @man-made-icon;
 @barrier-icon: #3f3f3f;

@@ -23,6 +23,8 @@
 --   highway_pedestrian                                                         3     5     6    12    13    17    17
 --   highway_road                                       1     1     1     1     2     2   3.5     7   8.5    11    11
 --   highway_service                                                            2     2   3.5     7   8.5    11    12
+--   highway_busway                                                             2     2   3.5     7   8.5    11    12
+--   highway_bus_guideway                                                       2     2   3.5     7   8.5    11    12
 --   highway_service_minor                                                                  2   3.5  4.75   5.5   8.5
 --   highway_footway                                                          0.7     1   1.3   1.3   1.3   1.6   1.6
 --   highway_path                                                             0.7     1   1.3   1.3   1.3   1.6   1.6
@@ -52,6 +54,8 @@
 --   highway_pedestrian       0.3   0.5  0.55   0.6   0.6   0.8   0.8   0.8   0.8
 --   highway_road                        0.55  0.55   0.6   0.8   0.8   0.8   0.8
 --   highway_service                     0.55  0.55   0.6   0.8   0.8   0.8   0.8
+--   highway_busway                      0.55  0.55   0.6   0.8   0.8   0.8   0.8
+--   highway_bus_guideway                 0.8   0.8   0.8   1.1   1.1   1.1   1.1
 --   highway_service_minor    0.3   0.5  0.55   0.6   0.6   0.8   0.8   0.8   0.8
 --
 -- bridge_casing_width
@@ -72,6 +76,8 @@
 --   highway_pedestrian       0.1   0.5   0.5  0.75  0.75   0.8   0.8   0.8   0.8
 --   highway_road                         0.5   0.5  0.75   0.8   0.8   0.8   0.8
 --   highway_service                      0.5   0.5  0.75   0.8   0.8   0.8   0.8
+--   highway_busway                       0.5   0.5  0.75   0.8   0.8   0.8   0.8
+--   highway_bus_guideway                 0.5   0.5  0.75   0.8   0.8   0.8   0.8
 --   highway_service_minor    0.1   0.5   0.5  0.75  0.75   0.8   0.8   0.8   0.8
 --   aeroway_runway                       0.6   0.7   0.7     1     1     1     1
 --   aeroway_taxiway          0.3  0.35  0.35   0.7   0.7     1     1     1     1
@@ -185,6 +191,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (14, 'highway_pedestrian', 3, 0.55, 0.5),
     (14, 'highway_road', 2, 0.55, 0.5),
     (14, 'highway_service', 2, 0.55, 0.5),
+    (14, 'highway_busway', 2, 0.55, 0.5),
+    (14, 'highway_bus_guideway', 2, 0.8, 0.5),
     (14, 'highway_service_minor', NULL, 0.55, 0.5),
     (14, 'highway_footway', 0.7, NULL, NULL),
     (14, 'highway_path', 0.7, NULL, NULL),
@@ -211,6 +219,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (15, 'highway_pedestrian', 5, 0.6, 0.75),
     (15, 'highway_road', 2, 0.55, 0.5),
     (15, 'highway_service', 2, 0.55, 0.5),
+    (15, 'highway_busway', 2, 0.55, 0.5),
+    (15, 'highway_bus_guideway', 2, 0.8, 0.5),
     (15, 'highway_service_minor', NULL, 0.6, 0.75),
     (15, 'highway_footway', 1, NULL, NULL),
     (15, 'highway_path', 1, NULL, NULL),
@@ -237,6 +247,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (16, 'highway_pedestrian', 6, 0.6, 0.75),
     (16, 'highway_road', 3.5, 0.6, 0.75),
     (16, 'highway_service', 3.5, 0.6, 0.75),
+    (16, 'highway_busway', 3.5, 0.6, 0.75),
+    (16, 'highway_bus_guideway', 3.5, 0.8, 0.75),
     (16, 'highway_service_minor', 2, 0.6, 0.75),
     (16, 'highway_footway', 1.3, NULL, NULL),
     (16, 'highway_path', 1.3, NULL, NULL),
@@ -263,6 +275,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (17, 'highway_pedestrian', 12, 0.8, 0.8),
     (17, 'highway_road', 7, 0.8, 0.8),
     (17, 'highway_service', 7, 0.8, 0.8),
+    (17, 'highway_busway', 7, 0.8, 0.8),
+    (17, 'highway_bus_guideway', 7, 1.1, 0.8),
     (17, 'highway_service_minor', 3.5, 0.8, 0.8),
     (17, 'highway_footway', 1.3, NULL, NULL),
     (17, 'highway_path', 1.3, NULL, NULL),
@@ -289,6 +303,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (18, 'highway_pedestrian', 13, 0.8, 0.8),
     (18, 'highway_road', 8.5, 0.8, 0.8),
     (18, 'highway_service', 8.5, 0.8, 0.8),
+    (18, 'highway_busway', 8.5, 0.8, 0.8),
+    (18, 'highway_bus_guideway', 8.5, 1.1, 0.8),
     (18, 'highway_service_minor', 4.75, 0.8, 0.8),
     (18, 'highway_footway', 1.3, NULL, NULL),
     (18, 'highway_path', 1.3, NULL, NULL),
@@ -315,6 +331,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (19, 'highway_pedestrian', 17, 0.8, 0.8),
     (19, 'highway_road', 11, 0.8, 0.8),
     (19, 'highway_service', 11, 0.8, 0.8),
+    (19, 'highway_busway', 11, 0.8, 0.8),
+    (19, 'highway_bus_guideway', 11, 1.1, 0.8),
     (19, 'highway_service_minor', 5.5, 0.8, 0.8),
     (19, 'highway_footway', 1.6, NULL, NULL),
     (19, 'highway_path', 1.6, NULL, NULL),
@@ -341,6 +359,8 @@ INSERT INTO carto_line_widths_data (zoom, class, line_width, casing_width, bridg
     (20, 'highway_pedestrian', 17, 0.8, 0.8),
     (20, 'highway_road', 11, 0.8, 0.8),
     (20, 'highway_service', 12, 0.8, 0.8),
+    (20, 'highway_busway', 12, 0.8, 0.8),
+    (20, 'highway_bus_guideway', 12, 1.1, 0.8),
     (20, 'highway_service_minor', 8.5, 0.8, 0.8),
     (20, 'highway_footway', 1.6, NULL, NULL),
     (20, 'highway_path', 1.6, NULL, NULL),

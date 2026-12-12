@@ -74,6 +74,20 @@ SELECT
 	END
 $$;
 
+/* Return a label to indicate that an access restriction should be tinted to
+   indicate that the restriction does not apply to a given category of vehicles. */
+CREATE OR REPLACE FUNCTION carto_access_modifier(tags hstore)
+  RETURNS text
+  LANGUAGE SQL
+  IMMUTABLE PARALLEL SAFE
+AS $$
+SELECT 
+	CASE
+	  WHEN tags->'bus' IN ('yes', 'designated') THEN 'bus' 
+	  ELSE NULL
+	END
+$$;
+
 CREATE OR REPLACE FUNCTION carto_highway_int_surface(surface text)
   RETURNS text
   LANGUAGE SQL
