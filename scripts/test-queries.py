@@ -18,7 +18,7 @@ class ResultHasRowsError(Exception):
 def testLayer(layer, curs):
     datasource = layer["Datasource"]
     if datasource["type"] != "postgis":
-        logging.warning("Layer type {} not supported".format(layer["type"]))
+        logging.warning("Layer type {} not supported".format(datasource["type"]))
         return
     geometry_field=datasource["geometry_field"]
 
