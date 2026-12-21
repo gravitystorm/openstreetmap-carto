@@ -1478,6 +1478,7 @@
         shield-fill: @transportation-text;
         shield-face-name: @standard-font;
         shield-halo-radius: @standard-halo-radius;
+        shield-unlock-image: true;
         shield-text-dx: -6;
         [int_parkingaccess = 'customers'] {
           shield-file: url('symbols/amenity/parking_customers.svg');
@@ -1496,7 +1497,6 @@
         [capacity != null] {
           shield-size: 10;
           shield-halo-fill: @parking;
-          shield-unlock-image: true;
           shield-name: "[capacity]";
           shield-text-dy: -2;
           shield-justify-alignment: 'right'; 
@@ -1517,6 +1517,7 @@
         shield-file: url('symbols/amenity/parking_subtle.svg');
         shield-fill: @transportation-text;
         shield-face-name: @standard-font;
+        shield-unlock-image: true;
         [int_parkingaccess = 'restricted'],
         [int_parkingaccess = 'private'] {
           shield-file: url('symbols/amenity/parking_subtle_restricted.svg');
@@ -1526,7 +1527,6 @@
           shield-size: 9;
           shield-halo-radius: @standard-halo-radius;
           shield-halo-fill: @parking;
-          shield-unlock-image: true;
           shield-name: "[capacity]";
           shield-text-dx: -3.5;
           shield-text-dy: -1;
